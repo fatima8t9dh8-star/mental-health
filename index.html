@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بطاقات اليوم العالمي للصحة النفسية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--page:#e9ede4;--sheet:#f7f4ec;--card:#fbf9f3;--ink:#2c3d33;--soft:#5f7367;--sage:#a9bfa3;--leaf:#4f7a5a;--deep:#2f5d46;--mist:#dde7d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#1c2620}}
+:root[data-theme="dark"]{--page:#1c2620}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);font-family:'Readex Pro',Tahoma,sans-serif;color:var(--ink);padding:16px 8px}
+.sheet{width:min(210mm,100%);margin:0 auto;background:var(--sheet);padding:7mm;display:flex;flex-direction:column;gap:5mm;border-radius:6px}
+@media (min-width:760px){.sheet{height:297mm}}
+header{text-align:center;padding:2mm 0}
+header h1{margin:0;font-size:22px;font-weight:600;color:var(--deep)}
+header p{margin:4px 0 0;font-size:12.5px;color:var(--soft);font-weight:300}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+@media (max-width:759px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1.5px solid var(--sage);border-radius:22px 22px 22px 6px;padding:16px;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:240px}
+.card h2{margin:0 0 4px;font-size:16px;font-weight:600;color:var(--deep)}
+.card .hint{margin:0 0 10px;font-size:12px;color:var(--soft);font-weight:300;line-height:1.6}
+.msg{min-height:3.2em;font-size:12.5px;line-height:1.7;color:var(--ink);margin:8px 0 0}
+button{font-family:inherit;cursor:pointer;border:1.5px solid var(--leaf);background:transparent;color:var(--deep);border-radius:999px;padding:7px 16px;font-size:13px}
+button:hover{background:var(--mist)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.fill{background:var(--deep);color:var(--sheet)}
+.fill:hover{background:var(--leaf)}
+/* breathing */
+.orb{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--mist),var(--sage));display:grid;place-items:center;font-size:15px;font-weight:600;color:var(--deep);transform:scale(.6);transition:transform 4s ease-in-out;margin:6px 0 12px}
+.orb.in{transform:scale(1.1)}
+/* mood */
+.moods{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.moods button{font-size:24px;padding:4px 8px;border-radius:14px;border-color:var(--sage);line-height:1.2}
+.moods button[aria-pressed="true"]{background:var(--mist);border-color:var(--deep)}
+/* plant */
+.plant{width:100px;height:100px;flex:none}
+.plant .lf{transform-origin:50px 90px;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.plant .lf.on{transform:scale(1)}
+.row{display:flex;gap:6px;width:100%}
+.row input{flex:1;min-width:0;font-family:inherit;font-size:13px;padding:7px 12px;border:1.5px solid var(--sage);border-radius:999px;background:var(--sheet);color:var(--ink)}
+.list{font-size:12px;color:var(--soft);margin:6px 0 0;line-height:1.7}
+/* release */
+textarea{width:100%;height:76px;resize:none;font-family:inherit;font-size:13px;padding:10px;border:1.5px dashed var(--sage);border-radius:14px;background:var(--sheet);color:var(--ink);margin-bottom:8px;transition:opacity 2.2s,filter 2.2s,transform 2.2s}
+textarea.go{opacity:0;filter:blur(8px);transform:translateY(-30px)}
+footer{text-align:center;font-size:11.5px;color:var(--soft);font-weight:300;line-height:1.7}
+@media (prefers-reduced-motion:reduce){.orb,.plant .lf,textarea{transition:none}}
+@page{size:A4;margin:0}
+@media print{body{padding:0;background:none}.sheet{width:210mm;height:297mm;border-radius:0}}
+</style>
+</head>
+<body>
+<main class="sheet">
+<header>
+<h1>١٠ تشرين الأول · اليوم العالمي للصحة النفسية</h1>
+<p>أربع دقائق صغيرة لنفسك. جرّب كل بطاقة.</p>
+</header>
+<div class="grid">
+
+<section class="card">
+<h2>خذ نفس</h2>
+<p class="hint">اتبع الدائرة: شهيق وهي تكبر، زفير وهي تصغر.</p>
+<div class="orb" id="orb" aria-live="polite">جاهز</div>
+<button class="fill" id="bBtn">ابدأ</button>
+<p class="msg" id="bMsg"></p>
+</section>
+
+<section class="card">
+<h2>شلونك اليوم؟</h2>
+<p class="hint">اختر الوجه اللي يشبه إحساسك الآن.</p>
+<div class="moods" id="moods" role="group" aria-label="اختر شعورك"></div>
+<p class="msg" id="mMsg">كل شعور مسموح، وما يحتاج تبرير.</p>
+</section>
+
+<section class="card">
+<h2>نبتة الامتنان</h2>
+<p class="hint">اكتب شي صغير ممتن له، وشوف النبتة تكبر.</p>
+<svg class="plant" viewBox="0 0 100 100" aria-hidden="true">
+<path d="M50 92V40" stroke="#4f7a5a" stroke-width="3" stroke-linecap="round" fill="none"/>
+<ellipse cx="50" cy="94" rx="22" ry="4" fill="#a9bfa3"/>
+<g id="leaves"></g>
+</svg>
+<div class="row"><input id="gIn" placeholder="مثلاً: فنجان شاي حار" maxlength="40" aria-label="شي ممتن له"><button class="fill" id="gBtn">زِد</button></div>
+<p class="list" id="gList"></p>
+</section>
+
+<section class="card">
+<h2>اترك الفكرة</h2>
+<p class="hint">اكتب شي يثقل بالك. ما ينحفظ ولا يوصل لأحد.</p>
+<textarea id="rIn" placeholder="أكتب هنا..." aria-label="فكرة تثقلك"></textarea>
+<button class="fill" id="rBtn">اتركها تروح</button>
+<p class="msg" id="rMsg"></p>
+</section>
+
+</div>
+<footer>إذا حسيت إن الحمل أثقل من إنك تشيله وحدك، حچي ويه شخص تثق بيه أو مختص نفسي. طلب المساعدة قوة.</footer>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+// breathing
+let bT=null,bRun=false,cycles=0;
+const orb=$('orb');
+function phase(i){orb.classList.toggle('in',i);orb.textContent=i?'شهيق':'زفير'}
+$('bBtn').onclick=()=>{
+  if(bRun){clearInterval(bT);bRun=false;orb.classList.remove('in');orb.textContent='جاهز';$('bBtn').textContent='ابدأ';return}
+  bRun=true;cycles=0;$('bBtn').textContent='وقّف';$('bMsg').textContent='';
+  let inh=true;phase(true);
+  bT=setInterval(()=>{inh=!inh;phase(inh);if(inh){cycles++;$('bMsg').textContent='أكملت '+cycles+(cycles<3?' دورة. كمّل بهدوء.':' دورات. جسمك يشكرك.')}},4000);
+};
+// mood
+const M=[['😞','حزين','مو لازم تتجاوزه بسرعة. اسمح له يمر، واشرب شوية ماي.'],['😟','قلقان','سمّ اللي يقلقك بصوت واطي. غالباً يصغر لمن ينقال.'],['😐','عادي','العادي مو قليل. أحياناً هو أحلى هدوء.'],['🙂','مرتاح','خزّن هاللحظة وانتبه شنو سبّبها.'],['😄','مبسوط','شارك فرحتك ويه واحد تحبه اليوم.']];
+M.forEach(([e,n,t])=>{const b=document.createElement('button');b.textContent=e;b.setAttribute('aria-label',n);b.setAttribute('aria-pressed','false');
+b.onclick=()=>{document.querySelectorAll('#moods button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('mMsg').textContent=n+': '+t};
+$('moods').appendChild(b)});
+// gratitude
+const pos=[[34,70,-40],[66,64,40],[32,52,-50],[68,48,50],[50,34,0]];
+const lv=$('leaves');
+pos.forEach(([x,y,r])=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','lf');
+g.innerHTML='<ellipse cx="'+x+'" cy="'+y+'" rx="11" ry="5.5" fill="#4f7a5a" transform="rotate('+r+' '+x+' '+y+')"/>';lv.appendChild(g)});
+const items=[];
+function addG(){const v=$('gIn').value.trim();if(!v||items.length>=5)return;items.push(v);$('gIn').value='';
+lv.children[items.length-1].classList.add('on');
+$('gList').textContent=items.join(' · ')+(items.length>=3?' — نبتتك تفرح بيك 🌿':'')}
+$('gBtn').onclick=addG;$('gIn').onkeydown=e=>{if(e.key==='Enter')addG()};
+// release
+$('rBtn').onclick=()=>{const t=$('rIn');if(!t.value.trim()){$('rMsg').textContent='اكتب فكرة أول، وبعدين اتركها.';return}
+t.classList.add('go');$('rMsg').textContent='';
+setTimeout(()=>{t.value='';t.classList.remove('go');$('rMsg').textContent='راحت. خذ نفس عميق، أخف شوية؟'},2300)};
+</script>
+</body>
+</html>
